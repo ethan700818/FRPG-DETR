@@ -1,0 +1,18 @@
+__include__:
+  - ./rtdetr_r18_hituav_5class.yml
+
+output_dir: ../../training/output/hituav5_v1_abc_feature_query/formal/model
+summary_dir: ../../training/output/hituav5_v1_abc_feature_query/formal/model/tensorboard
+checkpoint_freq: 121
+
+PResNet:
+  wavelet_channels: 32
+
+HybridEncoder:
+  ccff_attender_channels: 32
+  ccff_attender_neighbors: 17
+
+RTDETRTransformer:
+  query_pattern_count: 50
+  query_pattern_pool: 1000
+  query_pattern_hidden_dim: 64

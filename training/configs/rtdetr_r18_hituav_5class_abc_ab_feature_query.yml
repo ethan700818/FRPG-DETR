@@ -1,0 +1,8 @@
+__include__:
+  - ./rtdetr_r18_hituav_5class_abc_feature_query.yml
+
+output_dir: ../../training/output/hituav5_v1_abc_ab_feature_query/formal/model
+summary_dir: ../../training/output/hituav5_v1_abc_ab_feature_query/formal/model/tensorboard
+
+RTDETRTransformer:
+  query_pattern_count: 0

@@ -1,0 +1,62 @@
+# Local credentials
+.env
+.env.*
+!.env.example
+!.env.sample
+*.pem
+*.key
+*.p12
+*.pfx
+id_rsa
+id_ed25519
+
+# Python environments, caches, and build artifacts
+.venv/
+.venv-*/
+venv/
+env/
+ENV/
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+.coverage.*
+htmlcov/
+.ipynb_checkpoints/
+build/
+dist/
+*.egg-info/
+
+# Datasets, weights, and exported models
+/datasets/
+/weights/
+*.pth
+*.pt
+*.ckpt
+*.safetensors
+*.onnx
+*.engine
+*.pdparams
+
+# Generated training and evaluation outputs
+output/
+outputs/
+runs/
+wandb/
+tensorboard/
+checkpoints/
+events.out.tfevents.*
+*.log
+
+# Local tools and editor files
+.claude/
+.superpowers/
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
+*.tmp
+*.bak

@@ -1,0 +1,14 @@
+__include__:
+  - ./rtdetr_r18_hituav_5class_abc_feature_query.yml
+
+output_dir: ../../training/output/hituav5_v1_abc_e0_feature_query/formal/model
+summary_dir: ../../training/output/hituav5_v1_abc_e0_feature_query/formal/model/tensorboard
+
+PResNet:
+  wavelet_channels: 0
+
+HybridEncoder:
+  ccff_attender_channels: 0
+
+RTDETRTransformer:
+  query_pattern_count: 0

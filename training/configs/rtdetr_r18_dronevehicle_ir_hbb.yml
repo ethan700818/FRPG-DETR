@@ -1,0 +1,10 @@
+__include__:
+  - ./rtdetr_r18_hituav_5class.yml
+
+checkpoint_freq: 121
+
+train_dataloader:
+  num_workers: 8
+
+val_dataloader:
+  num_workers: 8

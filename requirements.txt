@@ -1,0 +1,10 @@
+# Install torch 2.8.0 and torchvision 0.23.0 for your platform first.
+faster-coco-eval==1.8.0
+numpy==1.26.4
+packaging==24.1
+Pillow==12.3.0
+pycocotools==2.0.11
+PyYAML==6.0.3
+scipy==1.13.1
+sympy==1.14.0
+tensorboard==2.21.0

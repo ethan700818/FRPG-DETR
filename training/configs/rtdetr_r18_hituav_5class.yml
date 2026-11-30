@@ -1,0 +1,47 @@
+__include__:
+  - ../../RT-DETR/rtdetrv2_pytorch/configs/rtdetr/rtdetr_r18vd_6x_coco.yml
+  - ../../RT-DETR/rtdetrv2_pytorch/configs/rtdetrv2/include/dataloader.yml
+
+num_classes: 5
+remap_mscoco_category: false
+device: cuda
+seed: 0
+epoches: 120
+use_amp: true
+use_ema: true
+sync_bn: false
+print_freq: 50
+checkpoint_freq: 20
+output_dir: ../../training/output/baseline_r18_5class/model
+summary_dir: ../../training/output/baseline_r18_5class/model/tensorboard
+
+PResNet:
+  pretrained: false
+
+scaler:
+  init_scale: 2048.0
+
+optimizer:
+  params:
+    - {params: '^(?=.*(?:norm|bn)).*$', weight_decay: 0.0}
+
+train_dataloader:
+  total_batch_size: 4
+  num_workers: 2
+  pin_memory: true
+  dataset:
+    img_folder: ../../datasets/normal_json/train
+    ann_file: ../../datasets/normal_json/coco_5class/train.json
+    transforms:
+      policy:
+        epoch: 117
+  collate_fn:
+    scales: null
+
+val_dataloader:
+  total_batch_size: 4
+  num_workers: 2
+  pin_memory: true
+  dataset:
+    img_folder: ../../datasets/normal_json/val
+    ann_file: ../../datasets/normal_json/coco_5class/val.json
