@@ -14,7 +14,7 @@ import time
 
 
 ROOT = Path(__file__).resolve().parents[1]
-CODE = ROOT / 'experiments/rtdetrv2_feedback'
+CODE = ROOT / 'frpg_detr'
 DATA = ROOT / 'datasets/normal_json/coco_5class'
 INITIAL = ROOT / 'weights/rtdetr_r18vd_dec3_6x_coco_from_paddle.pth'
 OUTPUT = ROOT / 'training/output'
@@ -242,8 +242,8 @@ def run_training(stage, variant, config, args, run, model, last, resume, hashes)
             evaluate = [*common, '--test-only', '--resume', str(model / 'best.pth'),
                         '--output-dir', str(test), '--summary-dir', str(test / 'tensorboard'),
                         '-u', *overrides,
-                        'val_dataloader.dataset.img_folder=../../datasets/normal_json/test',
-                        'val_dataloader.dataset.ann_file=../../datasets/normal_json/coco_5class/test.json']
+                        'val_dataloader.dataset.img_folder=../datasets/normal_json/test',
+                        'val_dataloader.dataset.ann_file=../datasets/normal_json/coco_5class/test.json']
             if launch(evaluate, run / 'test.log', run / 'gpu_test.csv'):
                 raise RuntimeError('Test evaluation failed. See test.log')
             import torch

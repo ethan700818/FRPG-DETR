@@ -12,8 +12,8 @@ use_ema: true
 sync_bn: false
 print_freq: 50
 checkpoint_freq: 20
-output_dir: ../../training/output/baseline_r18_5class/model
-summary_dir: ../../training/output/baseline_r18_5class/model/tensorboard
+output_dir: ../training/output/baseline_r18_5class/model
+summary_dir: ../training/output/baseline_r18_5class/model/tensorboard
 
 PResNet:
   pretrained: false
@@ -30,8 +30,8 @@ train_dataloader:
   num_workers: 2
   pin_memory: true
   dataset:
-    img_folder: ../../datasets/normal_json/train
-    ann_file: ../../datasets/normal_json/coco_5class/train.json
+    img_folder: ../datasets/normal_json/train
+    ann_file: ../datasets/normal_json/coco_5class/train.json
     transforms:
       policy:
         epoch: 117
@@ -43,5 +43,5 @@ val_dataloader:
   num_workers: 2
   pin_memory: true
   dataset:
-    img_folder: ../../datasets/normal_json/val
-    ann_file: ../../datasets/normal_json/coco_5class/val.json
+    img_folder: ../datasets/normal_json/val
+    ann_file: ../datasets/normal_json/coco_5class/val.json

@@ -64,7 +64,7 @@ def test_single_module_config_only_changes_requested_switches(monkeypatch, varia
     assert tuple(actual[section].pop(key) for section, key in keys) == switches
     for section, key in keys:
         common[section].pop(key)
-    assert actual.pop('output_dir') == f'../../training/output/hituav5_v1_abc_{variant}/formal/model'
+    assert actual.pop('output_dir') == f'../training/output/hituav5_v1_abc_{variant}/formal/model'
     assert actual.pop('summary_dir').endswith(f'hituav5_v1_abc_{variant}/formal/model/tensorboard')
     for key in ('output_dir', 'summary_dir', '__include__'):
         common.pop(key)

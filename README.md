@@ -8,11 +8,11 @@ FRPG-DETR is an end-to-end detector for aerial infrared imagery. It builds on th
 
 | Module | What it does |
 | --- | --- |
-| **A · Adaptive Wavelet Refinement (AWR)** | Uses low-frequency context to recalibrate Haar subbands, then combines the reconstructed frequency features with spatial filtering in a residual branch. [Implementation](experiments/rtdetrv2_feedback/src/nn/backbone/adaptive_wavelet.py) |
-| **B · Cross-Scale Local Attention (CSLA)** | Uses the fine-scale feature, upsampled coarse feature, and their absolute difference to weight 17 coarse-scale neighbors. A learned residual gain combines local aggregation with nearest-neighbor upsampling. [Implementation](experiments/rtdetrv2_feedback/src/zoo/rtdetr/ccff_local_attender.py) |
-| **C · Pattern-Guided Query Selection (PGQS)** | Conditions mixtures of 50 learned patterns on appearance, box geometry, and pyramid level. It refines and reranks up to 1,000 encoder candidates before selecting 300 decoder queries. [Implementation](experiments/rtdetrv2_feedback/src/zoo/rtdetr/pattern_query_selection.py) |
+| **A · Adaptive Wavelet Refinement (AWR)** | Uses low-frequency context to recalibrate Haar subbands, then combines the reconstructed frequency features with spatial filtering in a residual branch. [Implementation](frpg_detr/src/nn/backbone/adaptive_wavelet.py) |
+| **B · Cross-Scale Local Attention (CSLA)** | Uses the fine-scale feature, upsampled coarse feature, and their absolute difference to weight 17 coarse-scale neighbors. A learned residual gain combines local aggregation with nearest-neighbor upsampling. [Implementation](frpg_detr/src/zoo/rtdetr/ccff_local_attender.py) |
+| **C · Pattern-Guided Query Selection (PGQS)** | Conditions mixtures of 50 learned patterns on appearance, box geometry, and pyramid level. It refines and reranks up to 1,000 encoder candidates before selecting 300 decoder queries. [Implementation](frpg_detr/src/zoo/rtdetr/pattern_query_selection.py) |
 
-The original experiment directory [experiments/rtdetrv2_feedback](experiments/rtdetrv2_feedback) contains the FRPG-DETR model and its shared trainer. Dataset entry points, evaluation scripts, and YAML recipes live in [training](training). The recipes use the vendored [RT-DETR base configurations](RT-DETR/rtdetrv2_pytorch/configs).
+The [frpg_detr](frpg_detr) directory contains the FRPG-DETR model and its shared trainer. Dataset entry points, evaluation scripts, and YAML recipes live in [training](training). The recipes use the vendored [RT-DETR base configurations](RT-DETR/rtdetrv2_pytorch/configs).
 
 ## Environment
 
@@ -120,11 +120,11 @@ Run the model, configuration, checkpoint, and ablation queue tests with either C
 
 ```bash
 python -m pip install pytest==7.4.4
-PYTHONPATH=experiments/rtdetrv2_feedback python -m pytest -q experiments/rtdetrv2_feedback/tests training
+PYTHONPATH=frpg_detr python -m pytest -q frpg_detr/tests training
 ```
 
-In PowerShell, run `$env:PYTHONPATH = 'experiments/rtdetrv2_feedback'` before the pytest command.
+In PowerShell, run `$env:PYTHONPATH = 'frpg_detr'` before the pytest command.
 
 ## Acknowledgements
 
-The model uses [RT-DETR](https://github.com/lyuwenyu/RT-DETR). Its Apache 2.0 license accompanies the [base configurations](RT-DETR/LICENSE) and the [adapted trainer](experiments/rtdetrv2_feedback/LICENSE.RT-DETR).
+The model uses [RT-DETR](https://github.com/lyuwenyu/RT-DETR). Its Apache 2.0 license accompanies the [base configurations](RT-DETR/LICENSE) and the [adapted trainer](frpg_detr/LICENSE.RT-DETR).

@@ -5,7 +5,7 @@ import torch
 from src.core import YAMLConfig
 
 
-CONFIGS = Path(__file__).resolve().parents[3] / 'training/configs'
+CONFIGS = Path(__file__).resolve().parents[2] / 'training/configs'
 
 
 def test_feature_query_combination_starts_at_v1_and_trains_all_three():

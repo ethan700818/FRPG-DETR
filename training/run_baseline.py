@@ -25,12 +25,12 @@ def main():
     if args.smoke and args.batch_size > 16:
         parser.error('the 16-image smoke split requires --batch-size <= 16')
     root = Path(__file__).resolve().parents[1]
-    code = root / 'experiments' / 'rtdetrv2_feedback'
+    code = root / 'frpg_detr'
     mode = 'smoke' if args.smoke else 'baseline'
     run_dir = root / 'training' / 'output' / f'{mode}_r18_5class'
     output = run_dir / 'model'
     config = root / 'training' / 'configs' / 'rtdetr_r18_hituav_5class.yml'
-    annotations = '../../datasets/normal_json/coco_5class'
+    annotations = '../datasets/normal_json/coco_5class'
     dataset_report = root / 'datasets' / 'normal_json' / 'coco_5class' / 'dataset_report.json'
     weights = root / 'weights' / 'rtdetr_r18vd_dec3_6x_coco_from_paddle.pth'
     if not dataset_report.is_file():
@@ -97,7 +97,7 @@ def main():
     # No test feedback enters training or checkpoint selection.
     evaluation = trainer + ['--test-only', '--resume', str(output / 'best.pth'),
                   '--output-dir', str(output / 'test'), '--summary-dir', str(output / 'test' / 'tensorboard'),
-                  '-u', *batch_overrides, 'val_dataloader.dataset.img_folder=../../datasets/normal_json/test',
+                  '-u', *batch_overrides, 'val_dataloader.dataset.img_folder=../datasets/normal_json/test',
                   f'val_dataloader.dataset.ann_file={annotations}/test.json']
     save('evaluating_test', evaluation_command=evaluation)
     with (run_dir / 'test.log').open('w', encoding='utf-8') as log:
