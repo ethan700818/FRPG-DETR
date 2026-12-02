@@ -1,6 +1,6 @@
 # Training and evaluation
 
-See the main README for [environment setup](../README.md#environment), [COCO initialization](../README.md#coco-initialization), and the [HIT-UAV](../README.md#hit-uav) and [DroneVehicle IR](../README.md#dronevehicle-ir) recipes.
+See the main README for [environment setup](../../README.md#environment), [COCO initialization](../../README.md#coco-initialization), and the [HIT-UAV](../../README.md#hit-uav) and [DroneVehicle IR](../../README.md#dronevehicle-ir) recipes.
 
 - [`prepare_hituav.py`](prepare_hituav.py) validates the official splits and generates COCO annotations. The five-class annotations include `DontCare`.
 - [`run_baseline.py`](run_baseline.py) trains or smoke-tests the standalone RT-DETR-R18 HIT-UAV baseline. To compare E0 with FRPG-DETR under a common recipe, use [`run_hituav5_abc.py`](run_hituav5_abc.py) with `--variant e0_feature_query` instead.

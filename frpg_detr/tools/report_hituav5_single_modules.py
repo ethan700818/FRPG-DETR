@@ -17,7 +17,7 @@ from torch.utils.flop_counter import FlopCounterMode
 from torchvision.transforms import functional as transforms
 
 from run_hituav5_abc import (
-    CODE, DATA, EPOCHS, INITIAL, OUTPUT, ROOT, VARIANT_SUFFIX, file_hash,
+    CODE, CONFIGS, DATA, EPOCHS, INITIAL, OUTPUT, VARIANT_SUFFIX, file_hash,
     validate_data, variant_output, write_json,
 )
 
@@ -212,7 +212,7 @@ def main():
     models = {}
     dummy = torch.rand(INPUT_SHAPE, device=device)
     for label, variant in VARIANTS.items():
-        config = ROOT / f'training/configs/rtdetr_r18_hituav_5class_abc{VARIANT_SUFFIX[variant]}.yml'
+        config = CONFIGS / f'rtdetr_r18_hituav_5class_abc{VARIANT_SUFFIX[variant]}.yml'
         cfg = YAMLConfig(str(config))
         model = cfg.model.eval().to(device)
         record = report['models'][label] = {'variant': variant, 'config': str(config)}

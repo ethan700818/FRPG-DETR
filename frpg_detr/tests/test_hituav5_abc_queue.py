@@ -56,7 +56,7 @@ def test_single_module_config_only_changes_requested_switches(monkeypatch, varia
     monkeypatch.syspath_prepend(str(runner.CODE))
     from src.core.yaml_utils import load_config
 
-    configs = runner.ROOT / 'training/configs'
+    configs = runner.CONFIGS
     common = load_config(str(configs / 'rtdetr_r18_hituav_5class_abc_feature_query.yml'))
     actual = load_config(str(configs / f'rtdetr_r18_hituav_5class_abc_{variant}.yml'))
     keys = [('PResNet', 'wavelet_channels'), ('HybridEncoder', 'ccff_attender_channels'),

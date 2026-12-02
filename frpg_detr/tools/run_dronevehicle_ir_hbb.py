@@ -10,10 +10,10 @@ from pathlib import Path
 import subprocess
 import sys
 
-from run_hituav5_abc import ROOT, launch, write_json
+from run_hituav5_abc import CONFIGS, ROOT, launch, write_json
 
 
-CONFIG = ROOT / 'training/configs/rtdetr_r18_dronevehicle_ir_hbb.yml'
+CONFIG = CONFIGS / 'rtdetr_r18_dronevehicle_ir_hbb.yml'
 CLASSES = ('car', 'truck', 'bus', 'van', 'freight_car')
 SPLIT_SIZES = {'train': 17990, 'val': 1469, 'test': 8980}
 VARIANTS = ('baseline', 'abc', 'ab', 'bc', 'ac')

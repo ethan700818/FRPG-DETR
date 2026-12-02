@@ -12,10 +12,9 @@ from scipy.optimize import linear_sum_assignment
 import torch
 from torchvision.ops import box_convert, box_iou
 
-from run_hituav5_abc import CLASSES, CODE, OUTPUT, ROOT, validate_data, variant_output, write_json
+from run_hituav5_abc import CLASSES, CODE, CONFIGS, OUTPUT, ROOT, validate_data, variant_output, write_json
 
 
-CONFIGS = ROOT / "training/configs"
 ANALYSIS = variant_output("ac_feature_query") / "box_stage_analysis"
 STAGES = ("initial", "decoder_1", "decoder_2", "decoder_3")
 THRESHOLDS = (0.50, 0.75, 0.90)

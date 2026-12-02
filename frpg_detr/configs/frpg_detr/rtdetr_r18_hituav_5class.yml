@@ -1,6 +1,6 @@
 __include__:
-  - ../../RT-DETR/rtdetrv2_pytorch/configs/rtdetr/rtdetr_r18vd_6x_coco.yml
-  - ../../RT-DETR/rtdetrv2_pytorch/configs/rtdetrv2/include/dataloader.yml
+  - ../rtdetr/rtdetr_r18vd_6x_coco.yml
+  - ../rtdetrv2/include/dataloader.yml
 
 num_classes: 5
 remap_mscoco_category: false

@@ -11,7 +11,7 @@ from PIL import Image
 
 def main():
     argparse.ArgumentParser(description=__doc__).parse_args()
-    root = Path(__file__).resolve().parents[1]
+    root = Path(__file__).resolve().parents[2]
     source = root / 'datasets' / 'normal_json'
     output = source / 'coco_5class'
     output.mkdir(exist_ok=True)

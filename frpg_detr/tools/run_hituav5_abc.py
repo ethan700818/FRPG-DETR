@@ -13,8 +13,9 @@ import threading
 import time
 
 
-ROOT = Path(__file__).resolve().parents[1]
-CODE = ROOT / 'frpg_detr'
+CODE = Path(__file__).resolve().parents[1]
+ROOT = CODE.parent
+CONFIGS = CODE / 'configs' / 'frpg_detr'
 DATA = ROOT / 'datasets/normal_json/coco_5class'
 INITIAL = ROOT / 'weights/rtdetr_r18vd_dec3_6x_coco_from_paddle.pth'
 OUTPUT = ROOT / 'training/output'
@@ -177,7 +178,7 @@ def run_formal_queue(args, hashes, directory, variants):
 
 
 def run_variant(stage, variant, args, resume, hashes):
-    config = ROOT / f'training/configs/rtdetr_r18_hituav_5class_abc{VARIANT_SUFFIX[variant]}.yml'
+    config = CONFIGS / f'rtdetr_r18_hituav_5class_abc{VARIANT_SUFFIX[variant]}.yml'
     mode_dir = 'formal' if stage == 'formal' else f'capacity_bs{args.batch}_v{args.val_batch}'
     run = variant_output(variant) / mode_dir
     model = run / 'model'

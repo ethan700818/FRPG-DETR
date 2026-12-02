@@ -24,23 +24,23 @@ def main():
         parser.error('--checkpoint-freq must be positive')
     if args.smoke and args.batch_size > 16:
         parser.error('the 16-image smoke split requires --batch-size <= 16')
-    root = Path(__file__).resolve().parents[1]
-    code = root / 'frpg_detr'
+    code = Path(__file__).resolve().parents[1]
+    root = code.parent
     mode = 'smoke' if args.smoke else 'baseline'
     run_dir = root / 'training' / 'output' / f'{mode}_r18_5class'
     output = run_dir / 'model'
-    config = root / 'training' / 'configs' / 'rtdetr_r18_hituav_5class.yml'
+    config = code / 'configs' / 'frpg_detr' / 'rtdetr_r18_hituav_5class.yml'
     annotations = '../datasets/normal_json/coco_5class'
     dataset_report = root / 'datasets' / 'normal_json' / 'coco_5class' / 'dataset_report.json'
     weights = root / 'weights' / 'rtdetr_r18vd_dec3_6x_coco_from_paddle.pth'
     if not dataset_report.is_file():
-        raise FileNotFoundError(f'{dataset_report}. Run training/prepare_hituav.py first.')
+        raise FileNotFoundError(f'{dataset_report}. Run frpg_detr/tools/prepare_hituav.py first.')
     if (output / 'last.pth').exists() and not args.resume:
         raise RuntimeError(f'Checkpoint already exists: {output}; use --resume to continue.')
     if args.resume and not (output / 'last.pth').exists():
         raise FileNotFoundError(output / 'last.pth')
     if not args.resume and not weights.is_file():
-        raise FileNotFoundError(f'{weights}. See training/README.md for the official download.')
+        raise FileNotFoundError(f'{weights}. See frpg_detr/tools/README.md for the official download.')
     run_dir.mkdir(parents=True, exist_ok=True)
     env = {**os.environ, 'PYTHONUTF8': '1', 'PYTHONUNBUFFERED': '1',
            'OMP_NUM_THREADS': '4', 'MKL_NUM_THREADS': '4', 'CUDA_VISIBLE_DEVICES': '0'}
